@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>מושגי נדל"ן</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="מושגי נדל״ן">
+<meta name="theme-color" content="#1b1a19">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#1b1a19; --card:#262422; --card2:#2f2c29; --line:#3a3632;
+  --text:#f4efe9; --muted:#a69d93; --accent:#e8763a; --accent2:#f2a65a;
+  --good:#4caf7a; --bad:#e05a4f; --r:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  -webkit-user-select:none;user-select:none;overscroll-behavior:none}
+body{min-height:100dvh;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 18px)}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:26px;margin:6px 0 2px;letter-spacing:-.3px}
+h2{font-size:20px;margin:0 0 12px}
+.sub{color:var(--muted);font-size:14px;margin:0 0 18px}
+button{font:inherit;color:inherit;border:0;cursor:pointer}
+.btn{display:block;width:100%;padding:16px;border-radius:var(--r);background:var(--card);
+  text-align:right;font-size:17px;margin-bottom:10px;border:1px solid var(--line);transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn .t{font-weight:700;display:block}
+.btn .d{color:var(--muted);font-size:13px;margin-top:3px;display:block}
+.btn.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));border:0;color:#1b1a19}
+.btn.primary .d{color:#3b2414}
+.row{display:flex;gap:10px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;text-align:center}
+.stat b{display:block;font-size:22px;color:var(--accent2)}
+.stat span{font-size:12px;color:var(--muted)}
+.bar{height:8px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:99px;transition:width .4s}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chip{padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.chip.on{background:var(--accent);border-color:var(--accent);color:#1b1a19;font-weight:600}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.backbtn{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:15px}
+.pill{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;color:var(--accent2);font-weight:700}
+.q{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:12px 0 14px;min-height:120px;display:flex;flex-direction:column;justify-content:center}
+.q .lbl{font-size:12px;color:var(--muted);margin-bottom:8px}
+.q .big{font-size:24px;font-weight:800;line-height:1.3}
+.q .def{font-size:18px;line-height:1.5}
+.opt{display:block;width:100%;text-align:right;padding:14px 16px;margin-bottom:9px;border-radius:14px;
+  background:var(--card2);border:1px solid var(--line);font-size:16px;line-height:1.4}
+.opt.good{background:rgba(76,175,122,.25);border-color:var(--good)}
+.opt.bad{background:rgba(224,90,79,.25);border-color:var(--bad)}
+.fb{min-height:24px;font-weight:700;margin:4px 0 10px}
+.fb.good{color:var(--good)}.fb.bad{color:var(--bad)}
+.flip{perspective:1200px;margin:12px 0 16px}
+.fc{position:relative;height:300px;transition:transform .5s;transform-style:preserve-3d}
+.fc.on{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;
+  background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg);background:var(--card2)}
+.face .big{font-size:28px;font-weight:800}
+.face .def{font-size:19px;line-height:1.55}
+.face .hint{position:absolute;bottom:14px;color:var(--muted);font-size:13px}
+.cat{font-size:12px;color:var(--accent2);margin-bottom:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two .btn{text-align:center;margin:0}
+.btn.good{background:rgba(76,175,122,.2);border-color:var(--good)}
+.btn.bad{background:rgba(224,90,79,.18);border-color:var(--bad)}
+.mgrid{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+.mc{padding:10px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;line-height:1.35;min-height:62px;display:flex;align-items:center;text-align:right}
+.mc.term{font-weight:700;font-size:15px}
+.mc.sel{border-color:var(--accent);background:rgba(232,118,58,.18)}
+.mc.done{opacity:0;pointer-events:none;transition:opacity .3s}
+.mc.wrong{animation:shake .3s;border-color:var(--bad)}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.end{text-align:center;padding:20px 0}
+.end .big{font-size:52px;font-weight:900;color:var(--accent2)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 14px;margin:14px 0;text-align:right}
+.list div{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list div:last-child{border:0}
+.list b{display:block;font-size:15px;margin-bottom:2px}
+.combo{color:var(--accent2);font-size:13px;min-height:18px}
+.foot{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const CATS=[{"name": "עבודה מול לקוחות", "terms": [["הזמנה בכתב", "הטופס שהלקוח חותם עליו. בלעדיו אין זכות לדמי תיווך"], ["גורם יעיל", "המתווך שבפועל הביא לעסקה. זה המבחן המרכזי בסכסוכי עמלה"], ["הסכם מחייב", "העסקה שבעקבותיה מגיעים דמי התיווך. זיכרון דברים יכול להיחשב הסכם מחייב"], ["בלעדיות", "זכות של מתווך אחד לשווק נכס לתקופה מוגבלת, במסמך נפרד"], ["פעולות שיווק", "הפעולות שמתווך בבלעדיות חייב לבצע לפי התקנות"], ["עניין אישי", "קשר של המתווך או קרובו לעסקה. מחייב גילוי והסכמה בכתב"], ["שאלון בעל הנכס", "שאלון רשמי שבעל הנכס ממלא ומועבר לקונה או לשוכר"], ["דמי רצינות", "תשלום מראש מלקוח. אסור לגבות אותו"], ["שיתוף פעולה בין מתווכים", "עבודה משותפת על נכס עם חלוקת עמלה. כדאי לסכם בכתב"], ["עקיפת מתווך", "לקוח שסוגר ישירות מול הצד השני אחרי שהמתווך הכיר ביניהם"]]}, {"name": "זכויות ורישום", "terms": [["טאבו (לשכת רישום המקרקעין)", "המרשם הממשלתי של זכויות במקרקעין"], ["נסח טאבו", "מסמך שמציג את בעלי הנכס, משכנתאות, הערות ועיקולים"], ["גוש / חלקה / תת-חלקה", "הזיהוי הרישומי של הקרקע ושל הדירה בתוך הבניין"], ["רמ\"י (רשות מקרקעי ישראל)", "הגוף שמנהל את קרקעות המדינה, שהן רוב הקרקע בישראל"], ["בעלות", "הזכות המלאה בנכס"], ["חכירה לדורות", "שכירות ארוכה מרמ\"י (בדרך כלל 49 או 98 שנה). כך מחזיקים רוב הדירות"], ["חכירת משנה", "חכירה מחוכר, למשל מחברה משכנת"], ["היוון", "תשלום מראש לרמ\"י של דמי החכירה לכל התקופה"], ["דמי הסכמה / דמי היתר", "תשלום לרמ\"י שנדרש בחלק מהעסקאות על נכס לא מהוון"], ["חברה משכנת", "חברה (עמידר, שיכון ובינוי ועוד) שרושמת זכויות בדירות שעוד לא נרשמו בטאבו"], ["אישור זכויות", "המסמך מרמ\"י או מחברה משכנת, שבא במקום נסח טאבו"], ["הערת אזהרה", "רישום שמגן על הקונה או הבנק ומונע מכירה כפולה של הנכס"], ["משכנתא (שעבוד)", "רישום לטובת בנק שנתן הלוואה כנגד הנכס"], ["עיקול", "צו שמגביל העברה של הנכס בגלל חוב"], ["כונס נכסים", "מי שבית המשפט מינה למכור נכס, למשל לפירעון חוב"], ["בית משותף", "בניין שנרשם בטאבו עם צו רישום ותתי-חלקות"], ["צו רישום בית משותף", "הצו שרושם את הבניין ומפרט את הדירות ואת ההצמדות"], ["תקנון", "הכללים של הבית המשותף: תקנון מצוי או מוסכם"], ["רכוש משותף", "החלקים בבניין ששייכים לכל הדיירים: לובי, גג, חדר מדרגות"], ["הצמדה", "חלק מהרכוש המשותף שצמוד לדירה מסוימת, כמו חניה, מחסן או גג"], ["שיתוף במקרקעין (מושע)", "כמה בעלים בקרקע אחת בלי חלוקה רשומה"], ["הסכם שיתוף", "הסכם בין שותפים שקובע מי מחזיק באיזה חלק"], ["פירוק שיתוף", "הליך שבו בית משפט מחלק נכס משותף או מורה למכור אותו"], ["זיקת הנאה", "זכות שימוש בנכס של אחר, כמו מעבר או צנרת"], ["צו ירושה / צו קיום צוואה", "הצו שנדרש כדי למכור נכס שעדיין רשום על שם המנוח"], ["ייפוי כוח בלתי חוזר", "מסמך שמאפשר לעורך הדין של הקונה להשלים את הרישום גם בלי המוכר"], ["דייר מוגן", "דייר שמוגן לפי חוק הגנת הדייר. מוריד מאוד את ערך הנכס"], ["מסירת חזקה", "המועד שבו הקונה מקבל את המפתח ואת השליטה בנכס"]]}, {"name": "תכנון ובנייה", "terms": [["תב\"ע (תוכנית בניין עיר)", "התוכנית שקובעת מה מותר לבנות במגרש ולאיזה שימוש"], ["תמ\"א / תמ\"מ", "תוכנית מתאר ארצית או מחוזית, שמעל התב\"ע המקומית"], ["ועדה מקומית / מחוזית", "הגופים שמאשרים תוכניות והיתרים"], ["ייעוד קרקע", "מה מותר לעשות בקרקע: מגורים, מסחר, תעסוקה, חקלאות, שב\"צ"], ["זכויות בנייה / אחוזי בנייה", "כמה שטח מותר לבנות במגרש"], ["שטח עיקרי / שטחי שירות", "שטח מגורים מול ממ\"ד, מדרגות ומחסנים"], ["קווי בניין", "המרחק המינימלי מגבולות המגרש"], ["תכסית", "איזה חלק מהמגרש מותר לכסות בבנייה"], ["היתר בנייה", "האישור לבנות או לשנות מבנה"], ["תיק בניין", "התיק בעירייה עם ההיתרים והתכניות של הבניין"], ["טופס 4 / תעודת גמר", "אישור שהבניין מוכן לאכלוס ונבנה לפי ההיתר"], ["הקלה", "אישור לסטות מעט מהתב\"ע, למשל בקו בניין או בקומה"], ["שימוש חורג", "שימוש שונה מהייעוד בתוכנית, כמו משרד בדירת מגורים. מחייב אישור"], ["חריגת בנייה", "בנייה בלי היתר או בניגוד להיתר"], ["צו הריסה", "צו להרוס בנייה לא חוקית"], ["היטל השבחה", "תשלום לוועדה המקומית של חצי מעליית ערך הנכס שנוצרה בגלל תוכנית, הקלה או שימוש חורג. משלם בעל הנכס"], ["שומה מכריעה", "הריסוק של שמאי ניטרלי במחלוקת על גובה היטל ההשבחה"], ["אגרות והיטלי פיתוח", "תשלומים לעירייה על כבישים, מים וביוב, שנגבים בדרך כלל בהיתר בנייה"], ["הפקעה", "לקיחת קרקע על ידי המדינה או העירייה לצורכי ציבור, כמו כביש או גן"], ["תשריט", "המפה של התוכנית עם הייעודים"], ["תכנון זמין / מבא\"ת", "המערכת הממשלתית שבה ניתן למצוא תוכניות והיתרים"], ["פינוי-בינוי", "הריסת מתחם של בניינים ישנים ובניית חדשים, עם דירה חדשה לכל בעלים"], ["תמ\"א 38 (חיזוק / הריסה ובנייה)", "תוכנית לחיזוק בניינים מפני רעידת אדמה תמורת זכויות בנייה. ברוב הערים הוחלפה בתוכניות חיזוק"], ["חלופת שקד", "מסלול שהחליף את תמ\"א 38, עם זכויות בנייה מוגדרות מראש"], ["רוב דרוש / דייר סרבן", "כמה בעלים צריכים להסכים לפרויקט, ומה עושים מול מי שמסרב בלי סיבה סבירה"], ["הסכם מסגרת / מארגן", "הסכמים של שלב ההתחלה בהתחדשות עירונית, לפני בחירת יזם"]]}, {"name": "מיסוי", "terms": [["מס רכישה", "מס שהקונה משלם לפי מדרגות, עד 60 יום מהחתימה"], ["מדרגות דירה יחידה", "מס רכישה מופחת למי שזו דירתו היחידה בישראל"], ["משפר דיור", "מי שקונה דירה חדשה ומוכר את הישנה תוך תקופה קבועה, ונהנה ממדרגות דירה יחידה"], ["מס שבח", "מס שהמוכר משלם על הרווח מהמכירה"], ["שבח ריאלי / סכום אינפלציוני", "הרווח האמיתי מול החלק שנובע מעליית המדד. המס נגבה על הריאלי"], ["שווי רכישה / שווי מכירה", "המחיר שלפיו מחשבים את המס"], ["הוצאות מוכרות", "הוצאות שמקטינות את מס השבח, כמו שיפוץ, עורך דין, תיווך והיטל השבחה"], ["דירת מגורים מזכה", "דירה שעומדת בתנאי החוק לפטור ממס שבח"], ["פטור דירה יחידה", "פטור ממס שבח למי שמוכר את דירתו היחידה, עד תקרה"], ["חישוב לינארי מוטב", "פטור חלקי לדירה נוספת: הרווח עד 2014 פטור, וממנה ואילך חייב"], ["מס יסף", "תוספת מס לבעלי הכנסות גבוהות, שחלה גם על רווח ממכירת נכס"], ["תקופת צינון", "תקופה שצריך לחכות אחרי מתנה או עסקה פטורה לפני שמוכרים שוב בפטור"], ["מתנה לקרוב", "העברת נכס בלי תמורה לבן משפחה. פטורה ממס שבח, ועל מס הרכישה יש הקלה"], ["יום הרכישה", "התאריך שממנו סופרים את תקופת ההחזקה לצורך המס"], ["הצהרה ושומה עצמית", "הדיווח של העסקה לרשות המסים, עם חישוב המס של הצדדים"], ["אישור מיסים", "אישור ששולם מס השבח ומס הרכישה. נדרש לרישום בטאבו"], ["אישור עירייה לטאבו", "אישור שאין חובות של ארנונה והיטל השבחה"], ["איגוד מקרקעין", "חברה שרוב נכסיה הם מקרקעין. מכירת מניותיה ממוסה כמו מכירת נכס"], ["תושב חוץ", "קונה שאינו תושב ישראל. בדרך כלל לא נהנה ממדרגות דירה יחידה"], ["מע\"מ במקרקעין", "נגבה כשהמוכר הוא עוסק, למשל קבלן או חברה שמוכרת נכס מסחרי"], ["ארנונה", "מס עירוני שמשלם מי שמחזיק בנכס, לפי שטח וסוג שימוש"]]}, {"name": "חוזים ועסקה", "terms": [["זיכרון דברים", "מסמך מוקדם לעסקה. אם יש בו הפרטים המהותיים הוא עלול להיות חוזה מחייב. המתווך לא מנסח אותו"], ["דרישת הכתב", "התחייבות לעסקה במקרקעין חייבת להיות בכתב"], ["חוזה מכר", "ההסכם המלא בין הקונה למוכר"], ["מקדמה", "התשלום הראשון בחתימה"], ["מנגנון תשלומים", "לוח הזמנים והסכומים של התשלומים עד המסירה"], ["פיצוי מוסכם", "סכום שנקבע מראש בחוזה למקרה של הפרה, בדרך כלל אחוז מהמחיר"], ["הפרה יסודית", "הפרה חמורה שמאפשרת לצד השני לבטל את החוזה"], ["תום לב במשא ומתן", "חובה לנהל משא ומתן בהגינות, גם לפני שנחתם חוזה"], ["הטעיה", "מצג שווא או הסתרת מידע מהותי. יכולה להצדיק ביטול חוזה"], ["עסקאות נוגדות", "כשמוכרים את אותו נכס לשני קונים. הערת אזהרה מגנה מפני זה"], ["תנאי מתלה", "תנאי שרק אם הוא מתקיים החוזה נכנס לתוקף, כמו קבלת משכנתא"], ["בדיקת נאותות", "הבדיקות של הקונה לפני החתימה: זכויות, תכנון, מצב פיזי וחובות"], ["As Is", "מכירה במצב הקיים. אינה משחררת את המוכר מחובת גילוי של פגמים שהוא יודע עליהם"], ["בדק בית", "בדיקה הנדסית של מצב הדירה: רטיבות, סדקים, חשמל ואינסטלציה"], ["כספי נאמנות", "כסף שעורך הדין מחזיק עד שתנאי מתקיים, למשל עד המסירה או הרישום"], ["הצמדה למדד", "עדכון סכומים לפי מדד המחירים או מדד תשומות הבנייה"], ["ערבות חוק מכר", "ערבות שמגנה על כספי קונה ששילם לקבלן, למקרה שהקבלן קרס"], ["פנקס שוברים", "שוברי תשלום לחשבון הליווי של הפרויקט. רק דרכם התשלום מובטח"], ["ליווי בנקאי", "בנק שממן ומפקח על פרויקט בנייה"], ["מפרט טכני", "הפירוט של מה שהקבלן מתחייב למסור בדירה"], ["תקופת בדק ואחריות", "התקופות שבהן הקבלן חייב לתקן ליקויים בדירה חדשה"], ["פיצוי על איחור במסירה", "פיצוי שקבלן משלם לקונה כשהדירה נמסרת באיחור"], ["קבוצת רכישה", "קבוצה שקונה קרקע יחד ובונה עליה. מסלול עם סיכונים מיוחדים"], ["קומבינציה", "עסקה שבה בעל קרקע מקבל דירות בפרויקט במקום כסף"]]}, {"name": "מימון ומשכנתאות", "terms": [["הון עצמי", "הכסף של הקונה עצמו, בלי הלוואות"], ["אחוז מימון (LTV)", "החלק ממחיר הנכס שהבנק מממן. יש תקרה לפי סוג הקונה"], ["אישור עקרוני", "אישור ראשוני מהבנק לגובה המשכנתא, לפני שנבחר נכס"], ["שמאות בנק", "הערכת שווי של שמאי מטעם הבנק. המימון נקבע לפיה ולא לפי המחיר"], ["יחס החזר", "ההחזר החודשי מתוך ההכנסה הפנויה. יש לו תקרה"], ["פריים", "ריבית שמשתנה עם ריבית בנק ישראל"], ["קל\"צ", "ריבית קבועה לא צמודה למדד"], ["ק\"צ", "ריבית קבועה צמודה למדד"], ["משתנה כל 5 שנים", "ריבית שמתעדכנת כל 5 שנים, צמודה או לא צמודה"], ["תמהיל", "השילוב של המסלולים במשכנתא אחת"], ["שפיצר / קרן שווה", "שתי שיטות להחזר ההלוואה"], ["עמלת פירעון מוקדם", "עמלה שהבנק גובה כשמחזירים מוקדם, בעיקר במסלולים קבועים"], ["מחזור משכנתא", "החלפת המשכנתא בתנאים טובים יותר"], ["גרירת משכנתא", "העברת המשכנתא הקיימת לנכס החדש"], ["הלוואת גישור", "הלוואה זמנית עד שנמכרת הדירה הקודמת"], ["הלוואה כל מטרה", "הלוואה בשעבוד דירה קיימת, לא לרכישה"], ["הלוואת בלון / מסובסדת קבלן", "הלוואה שהקבלן מסבסד, שבה רוב הקרן נפרעת בסוף"], ["מכתב כוונות", "מסמך מהבנק לקבלן או למוכר שמאשר את הכוונה לממן"], ["ביטוח חיים וביטוח מבנה", "הביטוחים שהבנק דורש לפני מתן המשכנתא"], ["משכנתא הפוכה", "הלוואה לגיל השלישי בשעבוד הדירה, שנפרעת בסוף התקופה"]]}, {"name": "שמאות, שוק והשקעות", "terms": [["שמאי מקרקעין", "בעל מקצוע מוסמך שנותן חוות דעת רשמית על שווי נכס"], ["שומה", "חוות הדעת של השמאי"], ["גישת ההשוואה", "הערכת שווי לפי עסקאות דומות שנעשו באזור"], ["גישת ההכנסה", "הערכת שווי לפי ההכנסה שהנכס מניב. מקובלת בנכסים מסחריים"], ["גישת העלות", "שווי הקרקע ועלות הבנייה, פחות פחת"], ["מחיר למ\"ר", "המדד הבסיסי להשוואת נכסים"], ["מקדם קומה / מקדם מרפסת", "תיקונים למחיר לפי קומה, מרפסת או גינה"], ["שטח אקוויולנטי", "שטח משוקלל שמחשב מרפסות, מחסן וגג במקדמים"], ["ירידת ערך", "הפגיעה בשווי נכס בגלל תוכנית או מפגע שכן"], ["תשואה", "שכר הדירה השנתי חלקי שווי הנכס"], ["תשואה נטו (NOI)", "ההכנסה אחרי הוצאות האחזקה והניהול"], ["שיעור היוון (Cap Rate)", "התשואה שמשמשת להערכת שווי נכס מניב"], ["תפוסה", "כמה מהשטח מושכר בפועל"], ["מינוף", "הלוואה שמגדילה את התשואה על ההון העצמי, ואת הסיכון"], ["מדד מחירי דירות", "מדד של הלמ\"ס שמראה את מגמת המחירים"], ["מדד תשומות הבנייה", "המדד שאליו צמודים תשלומים לקבלן"], ["ימים בשוק", "כמה זמן נכס מפורסם עד שנמכר. מראה אם המחיר נכון"], ["מחיר מבוקש מול מחיר סגירה", "הפער בין מחיר המודעה למחיר שנסגר בפועל"], ["דירה בהנחה / מחיר מטרה", "תוכניות ממשלתיות של דירות במחיר מופחת, עם מגבלות על מכירה והשכרה"], ["השבחה", "עליית ערך של נכס, למשל בגלל תוכנית חדשה או שיפוץ"]]}, {"name": "שכירות ומסחרי", "terms": [["שכירות הוגנת", "תיקון לחוק השכירות מ-2017, עם כללים על ראויות דירה, ערבויות ותיקונים"], ["דירה ראויה למגורים", "דירה בלי ליקויים מהרשימה שבחוק"], ["ערבות בנקאית", "התחייבות של הבנק לשלם למשכיר אם השוכר לא משלם"], ["שטר חוב / ערבים", "בטוחות נוספות בחוזה שכירות"], ["אופציה", "זכות של השוכר להאריך את השכירות, בדרך כלל במחיר מעודכן"], ["דמי מפתח", "תשלום שנותן לדייר המוגן זכות שימוש ארוכה. נפוץ בחנויות ישנות"], ["שטח ברוטו / נטו", "שטח כולל קירות וחלק בשטחים משותפים, מול השטח שמשתמשים בו בפועל"], ["מקדם העמסה", "התוספת לשטח הנטו בגלל שטחים משותפים במבנה משרדים"], ["דמי ניהול", "תשלום קבוע לחברת הניהול על ניקיון, שמירה ותחזוקה"], ["מעטפת / גמר מלא", "שטח שנמסר רק עם קירות חיצוניים, מול שטח מוכן לשימוש"], ["דמי התאמה", "סכום שהמשכיר נותן לשוכר על עבודות שיפוץ והתאמה"], ["תקופת גרייס", "חודשים ראשונים בלי שכר דירה, כדי למשוך שוכר"], ["שוכר עוגן", "שוכר מוכר שמושך לקוחות למרכז מסחרי"], ["רישוי עסקים", "רישיון שעסק צריך מהעירייה. כדאי לבדוק שהנכס מתאים לעסק לפני השכרה"], ["נכס מניב", "נכס שקונים בשביל ההכנסה משכירות"], ["עסקת השכרה חוזרת (Sale & Leaseback)", "מכירת נכס ושכירה שלו בחזרה מהקונה"]]}];
+// ---------- state ----------
+const ALL=[];CATS.forEach((c,ci)=>c.terms.forEach(([t,d])=>ALL.push({id:ci+'|'+t,t,d,c:c.name,ci})));
+const LS='rg_v1';
+let S={lv:{},cat:-1,best:{quiz:0,match:0},days:[],xp:0};
+try{const s=JSON.parse(localStorage.getItem(LS));if(s)S=Object.assign(S,s)}catch(e){}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function markDay(){const d=new Date().toISOString().slice(0,10);if(!S.days.includes(d)){S.days.push(d);S.days=S.days.slice(-60)}save()}
+function streak(){let n=0;const d=new Date();for(;;){const k=d.toISOString().slice(0,10);if(S.days.includes(k)){n++;d.setDate(d.getDate()-1)}else break}return n}
+const lv=id=>S.lv[id]||0;
+function grade(id,ok){S.lv[id]=ok?Math.min(4,lv(id)+1):0;if(ok)S.xp+=10;save()}
+const pool=()=>S.cat<0?ALL:ALL.filter(x=>x.ci===S.cat);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// weighted pick: weak terms more often
+function pick(n,src){src=src||pool();const w=src.map(x=>({x,k:Math.random()*Math.pow(5-lv(x.id),2)}));
+  return w.sort((a,b)=>b.k-a.k).slice(0,Math.min(n,src.length)).map(o=>o.x)}
+const mastered=()=>ALL.filter(x=>lv(x.id)>=3).length;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=s=>document.querySelector(s);
+const app=$('#app');
+function vib(ms){try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+
+// ---------- home ----------
+function home(){
+  const m=mastered(),tot=ALL.length,weak=ALL.filter(x=>S.lv[x.id]===0).length;
+  app.innerHTML=`
+  <h1>משחק מושגי נדל"ן</h1>
+  <p class="sub">${tot} מושגים מהעבודה היומיומית. משחקים 5 דקות ביום.</p>
+  <div class="stats">
+    <div class="stat"><b>${m}</b><span>מושגים שולטים</span></div>
+    <div class="stat"><b>${streak()}</b><span>ימים ברצף</span></div>
+    <div class="stat"><b>${S.xp}</b><span>נקודות</span></div>
+  </div>
+  <div class="bar" style="margin:-6px 0 20px"><i style="width:${(m/tot*100).toFixed(1)}%"></i></div>
+  <div class="chips">${['הכול'].concat(CATS.map(c=>c.name)).map((n,i)=>`<button class="chip ${S.cat===i-1?'on':''}" data-c="${i-1}">${esc(n)}</button>`).join('')}</div>
+  <button class="btn primary" id="bq"><span class="t">חידון מהיר</span><span class="d">10 שאלות, בחירה מתוך 4. שיא: ${S.best.quiz}/10</span></button>
+  <button class="btn" id="bm"><span class="t">התאמה נגד השעון</span><span class="d">חברו מושג להסבר שלו. שיא: ${S.best.match?S.best.match+' שניות':'אין עדיין'}</span></button>
+  <button class="btn" id="bf"><span class="t">כרטיסיות</span><span class="d">הופכים כרטיס ובודקים אם ידעתם</span></button>
+  <button class="btn" id="bw" ${weak?'':'disabled style="opacity:.45"'}><span class="t">חזרה על טעויות</span><span class="d">${weak?weak+' מושגים שטעיתם בהם':'אין טעויות פתוחות'}</span></button>
+  <button class="btn" id="bl"><span class="t">המילון המלא</span><span class="d">כל המושגים וההסברים</span></button>
+  <p class="foot">ההתקדמות נשמרת בטלפון הזה בלבד</p>`;
+  app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.cat=+b.dataset.c;save();home()});
+  $('#bq').onclick=()=>quiz();
+  $('#bm').onclick=()=>match();
+  $('#bf').onclick=()=>cards();
+  $('#bw').onclick=()=>{if(weak)quiz(ALL.filter(x=>S.lv[x.id]===0))};
+  $('#bl').onclick=()=>list();
+  window.scrollTo(0,0);
+}
+function topbar(right){return `<div class="top"><button class="backbtn" id="home">→ חזרה</button>${right||''}</div>`}
+function bindHome(){$('#home').onclick=home}
+
+// ---------- quiz ----------
+function quiz(src){
+  const items=pick(10,src);let i=0,score=0,combo=0;const missed=[];
+  function q(){
+    if(i>=items.length)return end();
+    const it=items[i],rev=Math.random()<.5;
+    const same=ALL.filter(x=>x.id!==it.id&&x.ci===it.ci),other=ALL.filter(x=>x.id!==it.id&&x.ci!==it.ci);
+    const dis=shuf(same).slice(0,3);while(dis.length<3)dis.push(shuf(other)[0]);
+    const opts=shuf([it,...dis]);
+    app.innerHTML=topbar(`<span class="pill">${i+1}/${items.length} · ${score} ✓</span>`)+`
+      <div class="bar"><i style="width:${i/items.length*100}%"></i></div>
+      <div class="q"><div class="lbl">${rev?'איזה מושג מתאים להסבר?':'מה פירוש המושג?'} · ${esc(it.c)}</div>
+      ${rev?`<div class="def">${esc(it.d)}</div>`:`<div class="big">${esc(it.t)}</div>`}</div>
+      <div id="opts">${opts.map(o=>`<button class="opt" data-id="${esc(o.id)}">${esc(rev?o.t:o.d)}</button>`).join('')}</div>
+      <div class="combo">${combo>=3?'🔥 רצף של '+combo:''}</div>
+      <div class="fb" id="fb"></div><div id="nx"></div>`;
+    bindHome();
+    let done=false;
+    app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      if(done)return;done=true;const ok=b.dataset.id===it.id;
+      grade(it.id,ok);
+      app.querySelectorAll('.opt').forEach(x=>{if(x.dataset.id===it.id)x.classList.add('good')});
+      if(ok){score++;combo++;$('#fb').className='fb good';$('#fb').textContent='נכון!';vib(20)}
+      else{combo=0;missed.push(it);b.classList.add('bad');$('#fb').className='fb bad';$('#fb').textContent='לא נכון. התשובה מסומנת בירוק';vib([40,40,40])}
+      $('#nx').innerHTML=`<button class="btn primary" style="text-align:center"><span class="t">${i+1<items.length?'לשאלה הבאה':'לתוצאות'}</span></button>`;
+      $('#nx button').onclick=()=>{i++;q()};
+    });
+  }
+  function end(){
+    markDay();const n=items.length;if(n===10&&score>S.best.quiz){S.best.quiz=score;save()}
+    app.innerHTML=topbar()+`<div class="end"><div class="big">${score}/${n}</div>
+      <p class="sub">${score===n?'מושלם!':score>=n*.7?'יפה מאוד':'עוד סבב אחד וזה יישב'}</p></div>
+      ${missed.length?`<h2>לחזור על אלה</h2><div class="list">${missed.map(x=>`<div><b>${esc(x.t)}</b>${esc(x.d)}</div>`).join('')}</div>`:''}
+      <button class="btn primary" id="again" style="text-align:center"><span class="t">עוד סבב</span></button>`;
+    bindHome();$('#again').onclick=()=>quiz(src);
+  }
+  q();
+}
+
+// ---------- match ----------
+function match(){
+  const ROUNDS=3;let r=0,t0=Date.now(),errs=0,timer;
+  function round(){
+    const items=pick(5);let sel=null,left=items.length;
+    const terms=shuf(items),defs=shuf(items);
+    app.innerHTML=topbar(`<span class="pill" id="tm">0 שניות</span>`)+`
+      <p class="sub">סבב ${r+1} מתוך ${ROUNDS}. לחצו על מושג ואז על ההסבר שלו.</p>
+      <div class="mgrid" id="mg"></div>`;
+    bindHome();
+    const mg=$('#mg');
+    for(let k=0;k<5;k++){
+      mg.insertAdjacentHTML('beforeend',`<button class="mc term" data-id="${esc(terms[k].id)}">${esc(terms[k].t)}</button><button class="mc defn" data-id="${esc(defs[k].id)}">${esc(defs[k].d)}</button>`);
+    }
+    mg.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{
+      if(b.classList.contains('done'))return;
+      if(!sel||sel.classList.contains('term')===b.classList.contains('term')){
+        if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel');return}
+      const a=sel;sel=null;a.classList.remove('sel');
+      if(a.dataset.id===b.dataset.id){a.classList.add('done');b.classList.add('done');grade(a.dataset.id,true);vib(15);
+        if(--left===0){r++;r<ROUNDS?setTimeout(round,350):setTimeout(end,350)}}
+      else{errs++;[a,b].forEach(x=>{x.classList.remove('wrong');void x.offsetWidth;x.classList.add('wrong')});vib([40,40,40]);
+        const ti=a.classList.contains('term')?a:b;S.lv[ti.dataset.id]=0;save()}
+    });
+  }
+  timer=setInterval(()=>{const e=$('#tm');if(!e){clearInterval(timer);return}e.textContent=Math.round((Date.now()-t0)/1000)+' שניות'},500);
+  function end(){
+    clearInterval(timer);markDay();const sec=Math.round((Date.now()-t0)/1000)+errs*3;
+    const rec=!S.best.match||sec<S.best.match;if(rec){S.best.match=sec;save()}
+    app.innerHTML=topbar()+`<div class="end"><div class="big">${sec}</div>
+      <p class="sub">שניות (כולל 3 שניות קנס על כל טעות · ${errs} טעויות)${rec?'<br><b style="color:var(--accent2)">שיא חדש!</b>':''}</p></div>
+      <button class="btn primary" id="again" style="text-align:center"><span class="t">עוד פעם</span></button>`;
+    bindHome();$('#again').onclick=match;
+  }
+  round();
+}
+
+// ---------- flashcards ----------
+function cards(){
+  const items=pick(15);let i=0,known=0;
+  function c(){
+    if(i>=items.length){markDay();app.innerHTML=topbar()+`<div class="end"><div class="big">${known}/${items.length}</div><p class="sub">כרטיסים שידעתם</p></div>
+      <button class="btn primary" id="again" style="text-align:center"><span class="t">עוד חבילה</span></button>`;bindHome();$('#again').onclick=cards;return}
+    const it=items[i];
+    app.innerHTML=topbar(`<span class="pill">${i+1}/${items.length}</span>`)+`
+      <div class="flip"><div class="fc" id="fc">
+        <div class="face"><div class="cat">${esc(it.c)}</div><div class="big">${esc(it.t)}</div><div class="hint">לחצו להפוך</div></div>
+        <div class="face back"><div class="cat">${esc(it.t)}</div><div class="def">${esc(it.d)}</div></div>
+      </div></div>
+      <div class="two"><button class="btn bad" id="no"><span class="t">עוד לא</span></button><button class="btn good" id="yes"><span class="t">ידעתי</span></button></div>`;
+    bindHome();
+    $('#fc').onclick=()=>$('#fc').classList.toggle('on');
+    $('#yes').onclick=()=>{grade(it.id,true);known++;i++;c()};
+    $('#no').onclick=()=>{grade(it.id,false);i++;c()};
+  }
+  c();
+}
+
+// ---------- list ----------
+function list(){
+  const src=pool();
+  app.innerHTML=topbar(`<span class="pill">${src.length} מושגים</span>`)+
+    CATS.map((cat,ci)=>{const ts=src.filter(x=>x.ci===ci);if(!ts.length)return'';
+      return `<h2 style="margin-top:16px">${esc(cat.name)}</h2><div class="list">${ts.map(x=>`<div><b>${lv(x.id)>=3?'✓ ':''}${esc(x.t)}</b>${esc(x.d)}</div>`).join('')}</div>`}).join('');
+  bindHome();window.scrollTo(0,0);
+}
+
+home();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
